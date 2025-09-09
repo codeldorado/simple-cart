@@ -7,37 +7,62 @@ interface AuthStore extends AuthState {
   logout: () => void;
   setLoading: (loading: boolean) => void;
   updateUser: (user: User) => void;
+  initializeAuth: () => void;
+  clearAuth: () => void;
 }
 
 export const useAuthStore = create<AuthStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       token: null,
       isAuthenticated: false,
       isLoading: false,
 
-      login: (token: string, user: User) =>
+      login: (token: string, user: User) => {
         set({
           token,
           user,
           isAuthenticated: true,
           isLoading: false,
-        }),
+        });
+      },
 
-      logout: () =>
+      logout: () => {
         set({
           user: null,
           token: null,
           isAuthenticated: false,
           isLoading: false,
-        }),
+        });
+        // Clear other stores on logout
+        localStorage.removeItem('cart-storage');
+        localStorage.removeItem('notification-storage');
+      },
 
       setLoading: (isLoading: boolean) =>
         set({ isLoading }),
 
       updateUser: (user: User) =>
         set({ user }),
+
+      initializeAuth: () => {
+        const state = get();
+        if (state.token && state.user) {
+          set({
+            isAuthenticated: true,
+          });
+        }
+      },
+
+      clearAuth: () => {
+        set({
+          user: null,
+          token: null,
+          isAuthenticated: false,
+          isLoading: false,
+        });
+      },
     }),
     {
       name: 'auth-storage',
@@ -46,6 +71,11 @@ export const useAuthStore = create<AuthStore>()(
         user: state.user,
         isAuthenticated: state.isAuthenticated,
       }),
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          state.initializeAuth();
+        }
+      },
     }
   )
 );

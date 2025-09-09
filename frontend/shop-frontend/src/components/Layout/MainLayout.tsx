@@ -48,7 +48,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const handleLogout = () => {
     logout();
     handleCloseUserMenu();
-    navigate('/login');
+    navigate('/');
   };
 
   const handleNavigation = (path: string) => {

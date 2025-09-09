@@ -10,6 +10,7 @@ import RegisterPage from './pages/RegisterPage';
 import ProductsPage from './pages/ProductsPage';
 import CartPage from './pages/CartPage';
 import NotificationsPage from './pages/NotificationsPage';
+import { useAuthInit } from './hooks/useAuthInit';
 
 const theme = createTheme({
   palette: {
@@ -23,6 +24,9 @@ const theme = createTheme({
 });
 
 function App() {
+  // Initialize auth state and user data
+  useAuthInit();
+
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
