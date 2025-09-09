@@ -7,7 +7,6 @@ import {
   Box,
   IconButton,
   TextField,
-  Chip,
   Divider,
   Tooltip,
 } from '@mui/material';
@@ -72,17 +71,15 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
     }
   };
 
-  const itemTotal = item.product.price * quantity;
-  const isOutOfStock = item.product.stockQuantity === 0;
-  const isLowStock = item.product.stockQuantity > 0 && item.product.stockQuantity < 10;
+  const itemTotal = item.productPrice * quantity;
 
   return (
     <Card sx={{ display: 'flex', mb: 2, opacity: isUpdating ? 0.7 : 1 }}>
       <CardMedia
         component="img"
         sx={{ width: 120, height: 120, objectFit: 'cover' }}
-        image={item.product.imageUrl || '/placeholder-product.jpg'}
-        alt={item.product.name}
+        image={item.productImageUrl || '/placeholder-product.jpg'}
+        alt={item.productName}
         onError={(e) => {
           const target = e.target as HTMLImageElement;
           target.src = '/placeholder-product.jpg';
@@ -94,36 +91,10 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
             <Box sx={{ flex: 1 }}>
               <Typography variant="h6" component="h3" gutterBottom>
-                {item.product.name}
+                {item.productName}
               </Typography>
-              
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                {item.product.description}
-              </Typography>
-              
-              <Box sx={{ display: 'flex', gap: 1, mb: 1 }}>
-                <Chip
-                  label={item.product.category}
-                  size="small"
-                  variant="outlined"
-                />
-                {isOutOfStock && (
-                  <Chip
-                    label="Out of Stock"
-                    size="small"
-                    color="error"
-                  />
-                )}
-                {isLowStock && (
-                  <Chip
-                    label={`Only ${item.product.stockQuantity} left`}
-                    size="small"
-                    color="warning"
-                  />
-                )}
-              </Box>
             </Box>
-            
+
             <Tooltip title="Remove from cart">
               <IconButton
                 onClick={handleRemove}
@@ -158,12 +129,13 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
                   value={quantity}
                   onChange={handleQuantityInputChange}
                   onBlur={handleQuantityInputBlur}
-                  onKeyPress={handleQuantityInputKeyPress}
+                  onKeyDown={handleQuantityInputKeyPress}
                   disabled={isLoading || isUpdating}
-                  inputProps={{
-                    min: 1,
-                    max: item.product.stockQuantity,
-                    style: { textAlign: 'center', width: '60px' }
+                  slotProps={{
+                    htmlInput: {
+                      min: 1,
+                      style: { textAlign: 'center', width: '60px' }
+                    }
                   }}
                   type="number"
                 />
@@ -171,7 +143,7 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
                 <IconButton
                   size="small"
                   onClick={() => handleQuantityChange(quantity + 1)}
-                  disabled={quantity >= item.product.stockQuantity || isLoading || isUpdating}
+                  disabled={isLoading || isUpdating}
                 >
                   <AddIcon />
                 </IconButton>
@@ -180,7 +152,7 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
             
             <Box sx={{ textAlign: 'right' }}>
               <Typography variant="body2" color="text.secondary">
-                ${item.product.price.toFixed(2)} each
+                ${item.productPrice.toFixed(2)} each
               </Typography>
               <Typography variant="h6" color="primary">
                 ${itemTotal.toFixed(2)}

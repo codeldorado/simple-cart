@@ -198,7 +198,9 @@ export const useCartStore = create<CartStore>()(
 
       getTotalAmount: () => {
         const state = get();
-        return state.items.reduce((total, item) => total + (item.product.price * item.quantity), 0);
+        return state.items.reduce((total, item) => {
+          return total + (item.productPrice * item.quantity);
+        }, 0);
       },
 
       getItemCount: (productId: number) => {

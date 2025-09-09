@@ -89,11 +89,13 @@ export interface PagedResult<T> {
 // Cart Types
 export interface CartItem {
   id: number;
-  userId: number;
   productId: number;
+  productName: string;
+  productPrice: number;
+  productImageUrl?: string;
   quantity: number;
-  addedAt: string;
-  product: Product;
+  totalPrice: number;
+  createdAt: string;
 }
 
 export interface AddToCart {
