@@ -185,7 +185,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </AppBar>
 
       {/* Main Content */}
-      <Container component="main" sx={{ flexGrow: 1, py: 3 }}>
+      <Container component="main" maxWidth={false} sx={{ flexGrow: 1, py: 3, px: { xs: 2, sm: 3, md: 4 } }}>
         {children}
       </Container>
 
@@ -202,7 +202,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               : theme.palette.grey[800],
         }}
       >
-        <Container maxWidth="sm">
+        <Container maxWidth={false} sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
           <Typography variant="body2" color="text.secondary" align="center">
             © 2024 Shop Application. Built with React & Material-UI.
           </Typography>

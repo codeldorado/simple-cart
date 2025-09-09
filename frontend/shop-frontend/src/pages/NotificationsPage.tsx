@@ -6,7 +6,6 @@ import {
   Button,
   Alert,
   Skeleton,
-  Container,
   Grid,
   Card,
   CardContent,
@@ -120,19 +119,17 @@ const NotificationsPage: React.FC = () => {
 
   if (!isAuthenticated) {
     return (
-      <Container maxWidth="lg">
-        <Box sx={{ py: 4 }}>
-          <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
-            <NotificationsIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
-            <Typography variant="h5" gutterBottom>
-              Please log in to view your notifications
-            </Typography>
-            <Typography variant="body1" color="text.secondary">
-              You need to be logged in to access your notifications.
-            </Typography>
-          </Paper>
-        </Box>
-      </Container>
+      <Box sx={{ py: 4 }}>
+        <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
+          <NotificationsIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
+          <Typography variant="h5" gutterBottom>
+            Please log in to view your notifications
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            You need to be logged in to access your notifications.
+          </Typography>
+        </Paper>
+      </Box>
     );
   }
 
@@ -140,8 +137,7 @@ const NotificationsPage: React.FC = () => {
   const unreadCount = getUnreadCount();
 
   return (
-    <Container maxWidth="lg">
-      <Box sx={{ py: 4 }}>
+    <Box sx={{ py: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Typography variant="h4" component="h1">
             Notifications
@@ -277,8 +273,7 @@ const NotificationsPage: React.FC = () => {
           onClose={handleCloseSnackbar}
           message={snackbarMessage}
         />
-      </Box>
-    </Container>
+    </Box>
   );
 };
 

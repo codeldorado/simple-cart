@@ -6,7 +6,6 @@ import {
   Grid,
   Card,
   CardContent,
-  Container,
 } from '@mui/material';
 import {
   ShoppingBag,
@@ -45,7 +44,7 @@ const HomePage: React.FC = () => {
   ];
 
   return (
-    <Container maxWidth="lg">
+    <Box sx={{ width: '100%' }}>
       {/* Hero Section */}
       <Box
         sx={{
@@ -164,7 +163,7 @@ const HomePage: React.FC = () => {
           Browse Products
         </Button>
       </Box>
-    </Container>
+    </Box>
   );
 };
 

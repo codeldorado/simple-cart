@@ -6,7 +6,6 @@ import {
   Button,
   Alert,
   Skeleton,
-  Container,
   Grid,
   Card,
   CardContent,
@@ -64,26 +63,23 @@ const CartPage: React.FC = () => {
 
   if (!isAuthenticated) {
     return (
-      <Container maxWidth="lg">
-        <Box sx={{ py: 4 }}>
-          <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
-            <CartIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
-            <Typography variant="h5" gutterBottom>
-              Please log in to view your cart
-            </Typography>
-            <Typography variant="body1" color="text.secondary">
-              You need to be logged in to access your shopping cart.
-            </Typography>
-          </Paper>
-        </Box>
-      </Container>
+      <Box sx={{ py: 4 }}>
+        <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
+          <CartIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
+          <Typography variant="h5" gutterBottom>
+            Please log in to view your cart
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            You need to be logged in to access your shopping cart.
+          </Typography>
+        </Paper>
+      </Box>
     );
   }
 
   if (isLoading && items.length === 0) {
     return (
-      <Container maxWidth="lg">
-        <Box sx={{ py: 4 }}>
+      <Box sx={{ py: 4 }}>
           <Typography variant="h4" component="h1" gutterBottom>
             Shopping Cart
           </Typography>
@@ -115,43 +111,39 @@ const CartPage: React.FC = () => {
               </Card>
             </Grid>
           </Grid>
-        </Box>
-      </Container>
+      </Box>
     );
   }
 
   if (items.length === 0) {
     return (
-      <Container maxWidth="lg">
-        <Box sx={{ py: 4 }}>
-          <Typography variant="h4" component="h1" gutterBottom>
-            Shopping Cart
+      <Box sx={{ py: 4 }}>
+        <Typography variant="h4" component="h1" gutterBottom>
+          Shopping Cart
+        </Typography>
+        <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
+          <EmptyCartIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
+          <Typography variant="h5" gutterBottom>
+            Your cart is empty
           </Typography>
-          <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
-            <EmptyCartIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
-            <Typography variant="h5" gutterBottom>
-              Your cart is empty
-            </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-              Add some products to your cart to get started.
-            </Typography>
-            <Button
-              variant="contained"
-              size="large"
-              href="/products"
-              sx={{ minWidth: 200 }}
-            >
-              Continue Shopping
-            </Button>
-          </Paper>
-        </Box>
-      </Container>
+          <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
+            Add some products to your cart to get started.
+          </Typography>
+          <Button
+            variant="contained"
+            size="large"
+            href="/products"
+            sx={{ minWidth: 200 }}
+          >
+            Continue Shopping
+          </Button>
+        </Paper>
+      </Box>
     );
   }
 
   return (
-    <Container maxWidth="lg">
-      <Box sx={{ py: 4 }}>
+    <Box sx={{ py: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Typography variant="h4" component="h1">
             Shopping Cart ({getTotalItems()} {getTotalItems() === 1 ? 'item' : 'items'})
@@ -199,8 +191,7 @@ const CartPage: React.FC = () => {
           onClose={handleCloseSnackbar}
           message={snackbarMessage}
         />
-      </Box>
-    </Container>
+    </Box>
   );
 };
 
