@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using ShopApi.Data;
+using ShopApi.Repositories;
+using ShopApi.Services;
 using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,6 +47,10 @@ builder.Services.AddAutoMapper(typeof(Program));
 
 // Configure FluentValidation
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+
+// Register repositories and services
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // Configure CORS
 builder.Services.AddCors(options =>
