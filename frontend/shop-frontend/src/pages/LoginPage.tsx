@@ -90,12 +90,13 @@ const LoginPage: React.FC = () => {
       } else {
         setError(response.message || 'Login failed. Please try again.');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Login error:', err);
-      if (err.response?.data?.message) {
-        setError(err.response.data.message);
-      } else if (err.response?.data?.errors?.length > 0) {
-        setError(err.response.data.errors.join(', '));
+      const error = err as { response?: { data?: { message?: string; errors?: string[] } } };
+      if (error.response?.data?.message) {
+        setError(error.response.data.message);
+      } else if (error.response?.data?.errors && error.response.data.errors.length > 0) {
+        setError(error.response.data.errors.join(', '));
       } else {
         setError('Network error. Please check your connection and try again.');
       }

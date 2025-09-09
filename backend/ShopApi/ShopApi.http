@@ -1,6 +1,84 @@
 @ShopApi_HostAddress = http://localhost:5091
+@token =
 
-GET {{ShopApi_HostAddress}}/weatherforecast/
+### Health Check
+GET {{ShopApi_HostAddress}}/health
 Accept: application/json
 
-###
+### Register User
+POST {{ShopApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "email": "newuser@example.com",
+  "password": "password123"
+}
+
+### Login User
+POST {{ShopApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+### Get Products (Paginated)
+GET {{ShopApi_HostAddress}}/api/products?pageNumber=1&pageSize=10
+Accept: application/json
+
+### Get Product by ID
+GET {{ShopApi_HostAddress}}/api/products/1
+Accept: application/json
+
+### Get User Cart (Requires Authentication)
+GET {{ShopApi_HostAddress}}/api/cart
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Add Item to Cart (Requires Authentication)
+POST {{ShopApi_HostAddress}}/api/cart
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### Update Cart Item (Requires Authentication)
+PUT {{ShopApi_HostAddress}}/api/cart/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "quantity": 3
+}
+
+### Remove Cart Item (Requires Authentication)
+DELETE {{ShopApi_HostAddress}}/api/cart/1
+Authorization: Bearer {{token}}
+
+### Get Cart Summary (Requires Authentication)
+GET {{ShopApi_HostAddress}}/api/cart/summary
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get User Notifications (Requires Authentication)
+GET {{ShopApi_HostAddress}}/api/notifications
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Mark Notification as Read (Requires Authentication)
+POST {{ShopApi_HostAddress}}/api/notifications/1/read
+Authorization: Bearer {{token}}
+
+### Get Notification Status (Requires Authentication)
+GET {{ShopApi_HostAddress}}/api/notifications/status
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Trigger Welcome Notification (Requires Authentication)
+POST {{ShopApi_HostAddress}}/api/notifications/welcome
+Authorization: Bearer {{token}}

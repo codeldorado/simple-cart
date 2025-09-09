@@ -141,7 +141,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({ notification }) => 
                   <Chip
                     label={statusLabel}
                     size="small"
-                    color={statusColor as any}
+                    color={statusColor as 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning'}
                     variant="filled"
                   />
                   {isUnread && (
