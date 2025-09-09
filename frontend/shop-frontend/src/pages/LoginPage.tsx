@@ -25,7 +25,7 @@ const LoginPage: React.FC = () => {
   const { setNotifications, setStatus } = useNotificationStore();
 
   const [formData, setFormData] = useState<LoginRequest>({
-    usernameOrEmail: '',
+    username: '',
     password: '',
   });
   const [error, setError] = useState<string>('');
@@ -132,12 +132,12 @@ const LoginPage: React.FC = () => {
             margin="normal"
             required
             fullWidth
-            id="usernameOrEmail"
-            label="Username or Email"
-            name="usernameOrEmail"
+            id="username"
+            label="Username"
+            name="username"
             autoComplete="username"
             autoFocus
-            value={formData.usernameOrEmail}
+            value={formData.username}
             onChange={handleChange}
             disabled={isLoading}
           />
@@ -159,7 +159,7 @@ const LoginPage: React.FC = () => {
             fullWidth
             variant="contained"
             sx={{ mt: 3, mb: 2 }}
-            disabled={isLoading || !formData.usernameOrEmail || !formData.password}
+            disabled={isLoading || !formData.username || !formData.password}
           >
             {isLoading ? <CircularProgress size={24} /> : 'Sign In'}
           </Button>
