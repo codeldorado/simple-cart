@@ -88,12 +88,11 @@ class ApiService {
   // Product endpoints
   async getProducts(query: PaginationQuery): Promise<ApiResponse<PagedResult<Product>>> {
     const params = new URLSearchParams();
-    if (query.page) params.append('page', query.page.toString());
-    if (query.pageSize) params.append('pageSize', query.pageSize.toString());
-    if (query.search) params.append('search', query.search);
-    if (query.category) params.append('category', query.category);
-    if (query.sortBy) params.append('sortBy', query.sortBy);
-    if (query.sortDirection) params.append('sortDirection', query.sortDirection);
+    if (query.page) params.append('PageNumber', query.page.toString());
+    if (query.pageSize) params.append('PageSize', query.pageSize.toString());
+    if (query.search) params.append('SearchTerm', query.search);
+    if (query.sortBy) params.append('SortBy', query.sortBy);
+    if (query.sortDirection) params.append('SortDescending', (query.sortDirection === 'desc').toString());
 
     const response: AxiosResponse<ApiResponse<PagedResult<Product>>> = await this.api.get(`/products?${params}`);
     return response.data;

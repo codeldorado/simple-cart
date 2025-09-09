@@ -79,7 +79,7 @@ export interface PaginationQuery {
 export interface PagedResult<T> {
   items: T[];
   totalCount: number;
-  page: number;
+  pageNumber: number;
   pageSize: number;
   totalPages: number;
   hasNextPage: boolean;
