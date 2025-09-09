@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-// using ShopApi.Models; // Will be added when models are created
+using ShopApi.Models;
 
 namespace ShopApi.Data;
 
@@ -9,18 +9,15 @@ public class ApplicationDbContext : DbContext
     {
     }
 
-    // DbSets will be added when models are created
-    // public DbSet<User> Users { get; set; }
-    // public DbSet<Product> Products { get; set; }
-    // public DbSet<CartItem> CartItems { get; set; }
-    // public DbSet<Notification> Notifications { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<Product> Products { get; set; }
+    public DbSet<CartItem> CartItems { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Model configurations will be added when models are created
-        /*
         // User configuration
         modelBuilder.Entity<User>(entity =>
         {
@@ -66,6 +63,5 @@ public class ApplicationDbContext : DbContext
                   .HasForeignKey(e => e.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
-        */
     }
 }
