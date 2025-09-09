@@ -7,7 +7,6 @@ import {
   IconButton,
   Badge,
   Box,
-  Container,
   Menu,
   MenuItem,
   Avatar,
@@ -185,9 +184,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </AppBar>
 
       {/* Main Content */}
-      <Container component="main" maxWidth={false} sx={{ flexGrow: 1, py: 3, px: { xs: 2, sm: 3, md: 4 } }}>
+      <Box component="main" sx={{ flexGrow: 1, py: 3, px: { xs: 2, sm: 3, md: 4 }, width: '100%' }}>
         {children}
-      </Container>
+      </Box>
 
       {/* Footer */}
       <Box
@@ -202,11 +201,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               : theme.palette.grey[800],
         }}
       >
-        <Container maxWidth={false} sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+        <Box sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
           <Typography variant="body2" color="text.secondary" align="center">
             © 2024 Shop Application. Built with React & Material-UI.
           </Typography>
-        </Container>
+        </Box>
       </Box>
     </Box>
   );
