@@ -50,7 +50,9 @@ builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
 // Register repositories and services
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 // Configure CORS
 builder.Services.AddCors(options =>
