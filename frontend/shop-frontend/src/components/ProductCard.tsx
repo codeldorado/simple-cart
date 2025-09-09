@@ -16,7 +16,6 @@ import {
 } from '@mui/icons-material';
 import { useAuthStore } from '../stores/authStore';
 import { useCartStore } from '../stores/cartStore';
-import apiService from '../services/api';
 import type { Product } from '../types';
 
 interface ProductCardProps {
@@ -26,7 +25,7 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
   const { isAuthenticated } = useAuthStore();
-  const { addItem, setLoading, isLoading } = useCartStore();
+  const { addItem, isLoading } = useCartStore();
 
   const handleAddToCart = async () => {
     if (!isAuthenticated) {
@@ -35,19 +34,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
     }
 
     try {
-      setLoading(true);
-      const response = await apiService.addToCart({ productId: product.id, quantity: 1 });
-
-      if (response.success && response.data) {
-        addItem(response.data);
-        if (onAddToCart) {
-          onAddToCart(product);
-        }
+      await addItem(product.id, 1);
+      if (onAddToCart) {
+        onAddToCart(product);
       }
     } catch (error) {
       console.error('Error adding to cart:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
